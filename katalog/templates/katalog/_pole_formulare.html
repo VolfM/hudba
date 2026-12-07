@@ -1,0 +1,17 @@
+{% if form.non_field_errors %}
+  <div class="alert alert-danger">
+    {% for chyba in form.non_field_errors %}{{ chyba }}<br>{% endfor %}
+  </div>
+{% endif %}
+
+{% for pole in form %}
+  <div class="mb-3">
+    <label class="form-label" for="{{ pole.id_for_label }}">
+      {{ pole.label|capfirst }}{% if pole.field.required %} *{% endif %}
+    </label>
+    {{ pole }}
+    {% for chyba in pole.errors %}
+      <div class="invalid-feedback d-block">{{ chyba }}</div>
+    {% endfor %}
+  </div>
+{% endfor %}

@@ -1,0 +1,20 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}{{ nadpis }}{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-3">{{ nadpis }}</h1>
+
+<form method="post" class="card card-body" novalidate>
+  {% csrf_token %}
+  {% include "katalog/_pole_formulare.html" %}
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Uložit</button>
+    {% if hudebnik %}
+      <a class="btn btn-outline-secondary" href="{% url 'hudebnik_detail' hudebnik.pk %}">Zpět na hudebníka</a>
+    {% else %}
+      <a class="btn btn-outline-secondary" href="{% url 'hudebnik_seznam' %}">Zpět na seznam</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}
